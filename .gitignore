@@ -1,0 +1,10 @@
+.env
+mongodb/
+minio/
+vault/
+cron.log
+*.csv
+*.log
+*.pyc
+*.yaml
+*.yml
