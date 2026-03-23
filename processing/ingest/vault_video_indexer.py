@@ -8,11 +8,11 @@ import time
 import boto3
 import pika
 from prometheus_client import Gauge, Summary, start_http_server
-from semantic_search.config import load_config, load_logger
-from semantic_search.processing.video import VideoProcessor
-from semantic_search.embeddings.clip import CLIPModel
-from semantic_search.storage.chroma import ChromaStore
-from semantic_search.utils import is_url, is_s3_url, parse_s3_url, build_recording_path, download_s3_object, resolve_video_source
+from processing.config import load_config, load_logger
+from processing.video_processing.video import VideoProcessor
+from processing.embeddings.clip import CLIPModel
+from processing.storage.chroma import ChromaStore
+from processing.utils import is_url, is_s3_url, parse_s3_url, build_recording_path, download_s3_object, resolve_video_source
 from ultralytics import YOLO
 
 config = load_config()

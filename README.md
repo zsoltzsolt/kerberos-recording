@@ -1,4 +1,4 @@
-# Kerberos Recording and Semantic Search Pipeline
+# Kerberos Video Processing & Embedding Pipeline
 
 This project provides a complete pipeline for capturing RTSP streams via isolated Docker Kerberos agents, running proactive object detection (YOLO) over the footage, generating semantic text embeddings of the videos, and indexing the processed clips into ChromaDB for search.
 

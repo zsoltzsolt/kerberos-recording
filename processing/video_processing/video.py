@@ -1,7 +1,7 @@
 import cv2
 import os
 from urllib.parse import urlparse
-from semantic_search.config import load_logger
+from processing.config import load_logger
 
 class VideoProcessor:
     def __init__(self):
