@@ -1,16 +1,16 @@
 import csv
-import json
+import os
 import requests
 import sys
-from dotenv import load_dotenv
-import os
 
-load_dotenv()
-
-API_URL = os.getenv("API_URL")
-TOKEN = os.getenv("FUSUS_TOKEN")
+API_URL = ""
+TOKEN = ""
 
 def main():
+    if not API_URL or not TOKEN:
+        print("ERROR: Missing API_URL or FUSUS_TOKEN environment variables", file=sys.stderr)
+        return 1
+
     headers = {
         "Accept": "application/json",
         "Authorization": f"Token {TOKEN}"
@@ -26,8 +26,6 @@ def main():
         print(f"ERROR: {e}", file=sys.stderr)
         return 1
 
-    
-
     cameras = data if isinstance(data, list) else data.get("results", [])
     csv_path = "cameras.csv"
 
@@ -38,15 +36,12 @@ def main():
     with open(csv_path, "w", newline="") as csvfile:
         writer = csv.writer(csvfile)
         writer.writerow(["name", "rtsp_url", "working"])
+
         for cam in cameras:
-            print(cam)
-            print("\n\n")
             name = cam.get("name", "Unknown")
             rtsp = (
-                (cam.get("liveVideoUrls") or {})
-                .get("main") or {}
-            ).get("cloud") or {}
-            rtsp = rtsp.get("rtsp") or "N/A"
+                ((cam.get("liveVideoUrls") or {}).get("main") or {}).get("cloud") or {}
+            ).get("rtsp") or "N/A"
 
             working = bool(rtsp and rtsp != "N/A")
             status = "Yes" if working else "No"
@@ -56,7 +51,7 @@ def main():
             display_rtsp = rtsp if len(rtsp) <= 60 else rtsp[:57] + "..."
             print(f"{name:<30} {status:<10} {display_rtsp}")
             writer.writerow([name, rtsp, working])
-            
+
     return 0
 
 if __name__ == "__main__":

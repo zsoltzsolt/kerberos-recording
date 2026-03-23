@@ -121,6 +121,7 @@ def main():
     count = 0
 
     for agent in agents:
+        print(f"Configuring {agent['name']}...")
         val = configure_agent(agent, config)
         count += val if val else 0
 

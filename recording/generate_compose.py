@@ -33,6 +33,32 @@ def generate_compose():
                     'start_period': '40s'
                 }
             },
+            'rabbitmq': {
+                'image': 'rabbitmq:3-management',
+                'container_name': 'rabbitmq',
+                'hostname': 'rabbitmq',
+                'restart': 'unless-stopped',
+                'ports': [
+                    '5672:5672',    # AMQP
+                    '15672:15672',  # Management UI
+                    '1883:1883'     # MQTT
+                ],
+                'environment': {
+                    'RABBITMQ_DEFAULT_USER': 'guest',
+                    'RABBITMQ_DEFAULT_PASS': 'guest'
+                },
+                'command': (
+                    'bash -c "rabbitmq-plugins enable --offline rabbitmq_mqtt rabbitmq_management '
+                    '&& rabbitmq-server"'
+                ),
+                'healthcheck': {
+                    'test': ['CMD', 'rabbitmq-diagnostics', '-q', 'ping'],
+                    'interval': '10s',
+                    'timeout': '10s',
+                    'retries': 10,
+                    'start_period': '20s'
+                }
+            },
             'vault': {
                 'image': 'uugai/vault:v1.0.6',
                 'container_name': 'kerberos-vault',
@@ -136,9 +162,9 @@ def generate_compose():
                 cfg["cloud"] = "kstorage"
                 cfg["kstorage"] = {
                     "uri": "http://kerberos-vault:80/api",
-                    "access_key": "69O#IACVWGNK%6Fd",
-                    "secret_access_key": "yAPxO#THjLiHqc0gMUJ2n$Z1CO",
-                    "provider": "minio-local",
+                    "access_key": "4QqI9V6oNurSYrPZ",
+                    "secret_access_key": "kJFpT3mXw#0P5ys5Lz3lT49VPX",
+                    "provider": "aws-s3",
                     "directory": service_name,
                     "max_retries": "3",
                     "timeout": "30"
